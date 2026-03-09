@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Abdallah Abdellaoui</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ----- NAVIGATION ----- */
+        nav {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        /* ----- MAIN CONTAINER & SECTIONS ----- */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ----- TYPOGRAPHY & COMMON ELEMENTS ----- */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ----- CARDS (EXP, NDS, TP) ----- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .card-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: #dbeafe;
+            padding: 4px 10px;
+            border-radius: 20px;
+            align-self: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .card-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card .btn-outline {
+            display: inline-block;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            align-self: flex-start;
+        }
+
+        .card .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* ----- VEILLE TECHNO ----- */
+        .veille-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .veille-block h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { gap: 15px; }
+            .grid-cards { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Abdallah Abdellaoui</div>
+            <div class="nav-links">
+                <a onclick="showSection('accueil')" id="link-accueil" class="active">Accueil</a>
+                <a onclick="showSection('nds')" id="link-nds">Note de synthèse</a>
+                <a onclick="showSection('tp')" id="link-tp">TP / AP</a>
+                <a onclick="showSection('veille')" id="link-veille">Veille Technologique</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="accueil" class="active-section">
+            <h1>Profil & Parcours</h1>
+            <p>
+                Je m'appelle <strong>Abdallah Abdellaoui</strong>, étudiant en BTS SIO spécialité SISR au Lycée Geoffroy Saint-Hilaire d'Étampes. Passionné par l’informatique, j’ai orienté mon parcours vers l'administration systèmes, la cybersécurité ainsi que la gestion d'infrastructures.
+            </p>
+            <p>
+                Ce portfolio a pour objectif de présenter mon évolution, mes compétences techniques à travers des cas concrets, et les missions réalisées lors de mes stages professionnels.
+            </p>
+            <br>
+            <a href="pdf/cv.pdf" target="_blank" class="btn">Découvrir MON CV</a>
+
+            <div style="margin-top: 60px;"></div>
+
+            <h2>Expériences et Études</h2>
+            <div class="grid-cards" style="grid-template-columns: 1fr;">
+                
+                <div class="card">
+                    <span class="card-tag">Stage 1ère année BTS SIO</span>
+                    <div class="card-date">Mai 2025 - Juin 2025</div>
+                    <div class="card-title">Karsly</div>
+                    <div class="card-subtitle">Ozoir-la-Ferrière</div>
+                    <p>Découverte du processus de développement web en conditions réelles au sein d'une entreprise spécialisée dans la création de sites web pour les garages automobiles. Création de modèles d'emails automatiques en HTML/CSS et développement de scripts d'extraction de données (Scraping) en JavaScript.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Formation</span>
+                    <div class="card-date">2024 - 2026</div>
+                    <div class="card-title">BTS SIO - Option SISR</div>
+                    <div class="card-subtitle">Lycée Geoffroy Saint-Hilaire</div>
+                    <p>Le BTS Informatique option Solutions d'Infrastructures, Systèmes et Réseaux (SISR) forme des professionnels capables de gérer, d'optimiser et de sécuriser des infrastructures informatiques et des réseaux d'entreprise.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Expérience Pro</span>
+                    <div class="card-date">Mars - Juillet 2024</div>
+                    <div class="card-title">Préparateur de commande & Manutentionnaire</div>
+                    <div class="card-subtitle">MDS (Dourdan) & DPD (Gennevilliers)</div>
+                    <p>Réalisation de prélèvements de produits selon les instructions, vidage de colis en groupe, respect des cadences et travail en équipe. Ces expériences m'ont appris la rigueur et l'organisation.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Formation</span>
+                    <div class="card-date">2020 - 2024</div>
+                    <div class="card-title">Cursus Scientifique & Technologique</div>
+                    <div class="card-subtitle">BUT GMP & Baccalauréat STI2D</div>
+                    <p>Obtention du Baccalauréat Sciences et Technologies de l'Industrie et du Développement Durable (Lycée Nikola Tesla), suivi d'une première année en BUT Génie Mécanique et Productique (Université Sorbonne Paris Nord) développant mon esprit d'analyse et d'ingénierie.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="nds">
+            <h1>Note de Synthèse de stages</h1>
+            <p>
+                Dans le cadre de ma formation en BTS SIO, j'ai rédigé des notes de synthèse basées sur les stages réalisés. Ces documents reflètent les missions accomplies, les compétences développées et les solutions apportées aux problématiques rencontrées en milieu professionnel.
+            </p>
+
+            <div class="grid-cards">
+                <div class="card">
+                    <span class="card-tag">Stage de 1ère Année</span>
+                    <div class="card-title">Karsly - Développement & Intégration</div>
+                    <div class="card-subtitle">Ozoir-la-Ferrière</div>
+                    <p>
+                        J’ai effectué mon stage chez Karsly, ce qui m’a permis de participer à des projets concrets. J'ai réalisé l'intégration complète (HTML/CSS) des emails automatiques pour l'inscription des utilisateurs (gestion des variables d'environnement). J'ai également conçu des scripts JavaScript permettant d'extraire et structurer des données statistiques (Scraping) depuis des pages web professionnelles.
+                    </p>
+                    <a href="pdf/NDS PREMIERE ANNEE.pdf" target="_blank" class="btn-outline">Visualiser la NDS</a>
+                </div>
+
+                <div class="card" style="opacity: 0.7;">
+                    <span class="card-tag" style="background:#f1f5f9; color:#64748b;">Stage de 2ème Année</span>
+                    <div class="card-title">À venir...</div>
+                    <div class="card-subtitle">Année 2025 / 2026</div>
+                    <p>
+                        La note de synthèse détaillant les missions d'administration systèmes et réseaux de ma deuxième année sera disponible à l'issue de mon prochain stage professionnel.
+                    </p>
+                    <a href="#" class="btn-outline" style="border-color:#cbd5e1; color:#94a3b8; pointer-events: none;">Visualiser la NDS</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="tp">
+            <h1>Travaux Pratiques et Ateliers Professionnels</h1>
+            
+            <div class="veille-block" style="margin-top: 30px;">
+                <h3>L'objectif des TP et AP</h3>
+                <p style="margin-bottom: 0;">
+                    Les <strong>Travaux Pratiques</strong> m'ont permis de mettre en application les notions vues en cours de manière concrète : configuration d'équipements, installation de systèmes d'exploitation, et mise en place de services (DHCP, HTTP, etc.). 
+                    <br><br>
+                    Les <strong>Activités Professionnelles (AP)</strong> sont l'occasion de travailler sur des cas plus larges, proches de la réalité d'entreprise, demandant autonomie, sécurisation des données et segmentation logique.
+                </p>
+            </div>
+
+
+            <h2>Réalisations (2024 - 2025)</h2>
+            <div class="grid-cards">
+                
+                <div class="card">
+                    <span class="card-tag">Infrastructure & DMZ</span>
+                    <div class="card-title">Projet GSB - Lot 2 : Déploiement Web et DMZ</div>
+                    <p>Mise en place d'un environnement sécurisé pour une application web de gestion des notes de frais. Configuration de commutateurs (VLANs), installation des services web (Apache2, PHP, phpMyAdmin), création de la base de données MariaDB et application des règles de sécurité initiales pour isoler ces services.</p>
+                    <a href="pdf/TP GSB Cas lot 2.pdf" target="_blank" class="btn-outline">Voir le compte-rendu</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Haute Disponibilité</span>
+                    <div class="card-title">Projet GSB - Lot 3 : Cluster et Migration BDD</div>
+                    <p>Suite de l'infrastructure GSB avec la configuration avancée du réseau et la mise en place de la haute disponibilité. Déplacement et importation de la base de données, attribution des privilèges et déploiement de Heartbeat pour gérer une IP flottante assurant la redondance des serveurs web en cas de défaillance.</p>
+                    <a href="pdf/TP GSB Cas lot 3.pdf" target="_blank" class="btn-outline">Voir le compte-rendu</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Réseau & Services</span>
+                    <div class="card-title">Mise en place d'un serveur web</div>
+                    <p>Sous Cisco Packet Tracer, j'ai configuré l'adressage IP d'un serveur et modifié son service HTTP (code HTML). J'ai ensuite utilisé le mode simulation pour analyser le trafic généré entre un poste client et le serveur, en étudiant les couches du modèle OSI, les adresses MAC et les ports TCP impliqués.</p>
+                    <a href="pdf/Mise en place d'un serveur web.pdf" target="_blank" class="btn-outline">Voir le compte-rendu</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Infrastructure</span>
+                    <div class="card-title">Configuration d'un serveur DHCP</div>
+                    <p>Déploiement du protocole DHCP pour simplifier et automatiser l'attribution des adresses IP d'un réseau. Utilisation des commandes <code>ipconfig /release</code> et <code>/all</code> sur les postes clients, et analyse détaillée des trames DHCP (Discover, Offer) pour valider l'échange client-serveur.</p>
+                    <a href="pdf/Configuration d'un serveur DHCP.pdf" target="_blank" class="btn-outline">Voir le compte-rendu</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Réseau & Sécurité</span>
+                    <div class="card-title">Configuration Switchs & Segmentation VLAN</div>
+                    <p>Mise en place d'une architecture réseau sécurisée sur des switchs Cisco en CLI. Sécurisation physique (mots de passe console et vty), création de VLANs statiques (VLAN 2 et 3) pour isoler les flux métiers, paramétrage du mode trunk et tests de connectivité (ping).</p>
+                    <a href="pdf/configuration des switch et segmentation d'un réseau.pdf" target="_blank" class="btn-outline">Voir le compte-rendu</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-tag">Cybersécurité</span>
+                    <div class="card-title">Les empreintes cryptographiques</div>
+                    <p>Atelier sur la vérification de l'intégrité des données sous environnement Linux Debian. Utilisation des algorithmes de hachage en ligne de commande (<code>md5sum</code>, <code>sha1sum</code>, <code>sha512sum</code>) pour générer des empreintes, modifier des fichiers et prouver la fiabilité cryptographique.</p>
+                    <a href="pdf/empreinte cryptographiques.pdf" target="_blank" class="btn-outline">Voir le compte-rendu</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="veille">
+            <h1>Veille Technologique</h1>
+            <p>
+                S'informer en continu est essentiel dans le domaine de l'informatique pour anticiper les évolutions techniques et répondre efficacement aux besoins des entreprises modernes.
+            </p>
+
+            <div class="veille-block">
+                <h3>01. C'est quoi la veille technologique ?</h3>
+                <p>La veille technologique est une démarche qui consiste à s'informer en continu sur les évolutions, les innovations et les tendances dans le domaine des technologies. Dans le cadre de la spécialité SISR, elle permet de rester à jour sur des sujets techniques critiques comme l'administration des réseaux, l'infrastructure cloud et la cybersécurité.</p>
+            </div>
+
+            <div class="veille-block">
+                <h3>02. Méthodologie utilisée</h3>
+                <ul style="color: var(--text-muted); padding-left: 20px; line-height: 1.8;">
+                    <li><strong>Feedly :</strong> Agrégateur de flux RSS pour suivre l'actualité des sites spécialisés (IT Connect, LeMondeInformatique, Zataz).</li>
+                    <li><strong>Google Alertes :</strong> Pour recevoir des notifications ciblées basées sur des mots-clés spécifiques (Cloud, Active Directory, Vulnérabilités réseau).</li>
+                    <li><strong>Pearltrees :</strong> Plateforme me permettant de trier, stocker et classer chronologiquement les articles pertinents.</li>
+                </ul>
+            </div>
+
+            <h2>03. Mes Articles (Exemples)</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-date">Exemple d'article - Octobre 2024</div>
+                    <div class="card-title">Vulnérabilité critique sur les pare-feux Fortinet</div>
+                    <p>Une faille majeure a été découverte permettant une exécution de code à distance. Cet article souligne l'importance d'une gestion stricte des correctifs (patch management) dans l'administration des infrastructures réseaux d'entreprise.</p>
+                    <a href="#" class="btn-outline">Lire plus</a>
+                </div>
+                <div class="card">
+                    <div class="card-date">Exemple d'article - Novembre 2024</div>
+                    <div class="card-title">L'impact de l'IA sur la détection d'intrusions</div>
+                    <p>Analyse de la façon dont les nouveaux algorithmes de Machine Learning aident les systèmes de détection d'intrusions (IDS) à repérer les comportements anormaux sur un réseau beaucoup plus rapidement que les méthodes traditionnelles.</p>
+                    <a href="#" class="btn-outline">Lire plus</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('main section').forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+            // Enlever l'état actif de tous les liens
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Activer la bonne section et le bon lien
+            document.getElementById(sectionId).classList.add('active-section');
+            document.getElementById('link-' + sectionId).classList.add('active');
+            
+            // Remonter en haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
